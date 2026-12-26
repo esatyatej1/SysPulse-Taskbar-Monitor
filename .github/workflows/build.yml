@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write      # create the release
+      id-token: write      # sign the build attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: powershell
+        run: |
+          ./build.ps1
+          $hash = (Get-FileHash SysPulseSetup.exe).Hash.ToLower()
+          [IO.File]::WriteAllText("$PWD\SysPulseSetup.exe.sha256", "$hash  SysPulseSetup.exe`n")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SysPulseSetup
+          path: SysPulseSetup.exe*
+
+      - name: Attest that the file was built here
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: SysPulseSetup.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME SysPulseSetup.exe SysPulseSetup.exe.sha256 --title "SysPulse $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file docs/release-notes.md --verify-tag
+          if ($LASTEXITCODE -ne 0) { exit 1 }
