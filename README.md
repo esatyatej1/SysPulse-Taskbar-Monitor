@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/hero.png" alt="SysPulse: live CPU, GPU, RAM and network usage in the Windows 11 taskbar" width="100%">
+  <img src="docs/demo.webp" alt="SysPulse: live CPU, GPU, RAM and network usage in the Windows 11 taskbar" width="100%">
 </p>
 
 <p align="center">
@@ -10,11 +10,17 @@
   <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/releases/latest"><img src="https://img.shields.io/github/v/release/esatyatej1/SysPulse-Taskbar-Monitor?label=release&color=4FDDA0" alt="Latest release"></a>
   <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/actions/workflows/build.yml"><img src="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B794FF" alt="MIT licence"></a>
+  <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/stargazers"><img src="https://img.shields.io/github/stars/esatyatej1/SysPulse-Taskbar-Monitor?color=FFC15E" alt="GitHub stars"></a>
 </p>
+
+<p align="center"><a href="https://esatyatej1.github.io/SysPulse-Taskbar-Monitor/">Website</a> · <b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.hi.md">हिन्दी</a></p>
+
+# SysPulse: taskbar system monitor for Windows 11
 
 **SysPulse is a free, lightweight system monitor that lives in the Windows 11 taskbar.** See your CPU, GPU, RAM, network speed, GPU temperature and video memory at a glance, without opening Task Manager or covering your windows.
 
-- **Under 100 KB** to download, with nothing else to install
+- **GPU temperature without admin rights** or a plugin
+- **84 KB** to download, with nothing else to install
 - **No admin rights, no driver, no background service**
 - **No telemetry, no ads, no account.** It never connects to the internet
 
@@ -46,7 +52,7 @@ That's it. SysPulse appears in your taskbar next to the tray icons.
 
 ### Or as a floating card
 
-<img src="docs/card.png" alt="SysPulse floating card with one-minute graphs for CPU, GPU, RAM and network" width="560">
+<img src="docs/card.webp" alt="SysPulse floating card with one-minute graphs for CPU, GPU, RAM and network" width="560">
 
 A frosted glass card with one-minute graphs that stays on top of your other windows. Right-click SysPulse and untick **Show in taskbar** to use it.
 
@@ -69,6 +75,34 @@ A frosted glass card with one-minute graphs that stays on top of your other wind
 | Switch the floating card's size | Double-click it |
 
 <sub>Images are drawn by the app itself, with sample values.</sub>
+
+## Is SysPulse right for you?
+
+SysPulse does one job: the readings most people want, in the taskbar, straight after a two-click install. Other good tools suit other needs:
+
+| If you want | Look at |
+|---|---|
+| Usage, network and GPU temperature with no setup | **SysPulse** |
+| Skins, plugins and many more taskbar items | [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) |
+| Every sensor, such as CPU temperature, fans and voltages | [Libre Hardware Monitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) |
+| To design your own desktop widgets | [Rainmeter](https://github.com/rainmeter/rainmeter) |
+
+## Common questions
+
+**How do I show CPU usage in the Windows 11 taskbar?**
+Windows 11 has no built-in setting for it. Install SysPulse, and CPU, GPU and RAM usage appear beside your tray icons.
+
+**Can I see GPU temperature in the taskbar?**
+Yes, together with video memory. If your graphics driver doesn't report a temperature, you see the memory only.
+
+**Can I see internet speed in the taskbar?**
+Yes, download and upload. To see only some readings, right-click > **Show**.
+
+**Does it work with games?**
+It hides while a game is fullscreen and comes back afterwards. It is not an in-game overlay.
+
+**Will it slow down my PC?**
+See the measured figures below. If yours are much higher, please [report it](https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/issues).
 
 ## How the numbers are measured
 
@@ -133,13 +167,14 @@ This creates `SysPulseSetup.exe` in the same folder.
 | `src/SysPulse.cs` | Readings, taskbar placement, settings, install and uninstall |
 | `src/Ui.cs` | Everything drawn on screen: rings, graphs, menu and setup window |
 
-## Ideas for later
+## Join in
 
-- Hover panel with the apps using the most CPU, GPU and RAM
-- Alerts for high temperature, low memory and low disk space
-- Now playing controls
+- **Works for you?** A ⭐ helps other people find SysPulse.
+- **Found a bug or have an idea?** [Open an issue](https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/issues/new/choose).
+- **Have a question or a setup to show?** Use [Discussions](https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/discussions).
+- **Want to help?** Testing on AMD graphics is the most useful thing right now. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Found a bug or have an idea? [Open an issue](https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/issues). If SysPulse is useful to you, a ⭐ helps other people find it.
+Planned: a hover panel with the busiest apps, alerts for heat and low memory, and now playing controls.
 
 ## Licence
 

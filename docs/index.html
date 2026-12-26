@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SysPulse: show CPU, GPU and RAM usage in the Windows 11 taskbar</title>
+<meta name="description" content="Free, open-source taskbar monitor for Windows 11. See CPU, GPU, RAM, network speed, GPU temperature and VRAM at a glance. 84 KB, no admin rights, no telemetry.">
+<link rel="canonical" href="https://esatyatej1.github.io/SysPulse-Taskbar-Monitor/">
+<meta name="theme-color" content="#101833">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SysPulse">
+<meta property="og:title" content="SysPulse: live CPU, GPU and RAM in your Windows 11 taskbar">
+<meta property="og:description" content="Free and open source. 84 KB, no admin rights, no telemetry. GPU temperature and network speed included.">
+<meta property="og:url" content="https://esatyatej1.github.io/SysPulse-Taskbar-Monitor/">
+<meta property="og:image" content="https://esatyatej1.github.io/SysPulse-Taskbar-Monitor/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="SysPulse strip showing network speed, CPU, GPU with temperature and memory, and RAM">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SysPulse",
+      "url": "https://esatyatej1.github.io/SysPulse-Taskbar-Monitor/",
+      "description": "Taskbar system monitor for Windows 11: live CPU, GPU, RAM, network speed, GPU temperature and video memory.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 11",
+      "softwareVersion": "1.3.0",
+      "fileSize": "84KB",
+      "downloadUrl": "https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/releases/latest/download/SysPulseSetup.exe",
+      "screenshot": "https://esatyatej1.github.io/SysPulse-Taskbar-Monitor/hero.png",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Satya Tej Enumula", "url": "https://github.com/esatyatej1" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I show CPU usage in the Windows 11 taskbar?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 11 has no built-in setting for it. Install SysPulse: download SysPulseSetup.exe, open it and click Install. CPU, GPU and RAM usage then appear in the taskbar beside the tray icons." } },
+        { "@type": "Question", "name": "Can it show GPU temperature in the taskbar?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. SysPulse shows GPU temperature and video memory beside GPU usage. It reads them through Windows, so it needs no admin rights and no extra driver." } },
+        { "@type": "Question", "name": "Can it show internet speed in the taskbar?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Download and upload speed are shown on the strip, added up across all connected physical adapters." } },
+        { "@type": "Question", "name": "Does SysPulse slow down my PC?", "acceptedAnswer": { "@type": "Answer", "text": "On the 24-thread development PC it used under 0.2% of the processor and about 80 MB of memory." } },
+        { "@type": "Question", "name": "Why does Windows show a warning when I open it?", "acceptedAnswer": { "@type": "Answer", "text": "SysPulse is not code-signed yet, so Windows may show a SmartScreen warning the first time. The source is public, and each release has a checksum and a build attestation you can check before you run it." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0f1220; --panel:#191d2e; --line:#2c3148; --text:#f5f6fa; --muted:#b9bfd0; --blue:#4cb4ff; }
+  * { box-sizing:border-box }
+  html { scroll-behavior:smooth }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif }
+  a { color:var(--blue) }
+  :focus-visible { outline:3px solid #fff; outline-offset:3px; border-radius:6px }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px }
+  header { background:linear-gradient(115deg,#101833,#331e55); padding:64px 0 72px }
+  h1 { font:600 clamp(2rem,5vw,3.25rem)/1.12 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; margin:0 0 18px; max-width:17em; text-wrap:balance }
+  .lead { font-size:1.2rem; color:#d5d9e6; max-width:38em; margin:0 0 30px }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+  .btn { display:inline-block; padding:13px 24px; border-radius:8px; font-weight:600; text-decoration:none; border:1px solid #6b7192; color:#fff }
+  .btn:hover { border-color:#fff }
+  .main { background:var(--blue); border-color:var(--blue); color:#0b1a26 }
+  .main:hover { background:#7cc8ff }
+  .small { color:var(--muted); font-size:.95rem; margin:16px 0 0 }
+  .demo { display:block; width:100%; height:auto; border-radius:12px; border:1px solid #ffffff26; margin-top:44px }
+  section { padding:60px 0 0 }
+  h2 { font:600 1.75rem/1.25 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; margin:0 0 16px }
+  h3 { font-size:1.08rem; margin:0 0 4px }
+  p { margin:0 0 16px; max-width:42em }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center }
+  .split img { width:100%; height:auto; border-radius:12px }
+  dl { display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; margin:0 }
+  dt { font-weight:600 } dd { margin:4px 0 0; color:var(--muted) }
+  ol { padding-left:1.3em } li { margin-bottom:8px }
+  details { border-top:1px solid var(--line); padding:16px 0 }
+  details:last-of-type { border-bottom:1px solid var(--line) }
+  summary { cursor:pointer; font-weight:600 }
+  details p { color:var(--muted); margin:10px 0 0 }
+  footer { margin-top:72px; border-top:1px solid var(--line); padding:28px 0 48px; color:var(--muted); font-size:.95rem }
+  @media (max-width:760px) { .split, dl { grid-template-columns:1fr } header { padding:44px 0 52px } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>See your CPU, GPU and RAM right in the Windows 11 taskbar</h1>
+    <p class="lead">SysPulse is a free, open-source system monitor that sits in the empty space beside your tray icons. Network speed, GPU temperature and video memory are included.</p>
+    <div class="actions">
+      <a class="btn main" href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/releases/latest/download/SysPulseSetup.exe">Download for Windows 11</a>
+      <a class="btn" href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor">View on GitHub</a>
+    </div>
+    <p class="small">84 KB. No admin rights, no ads, no telemetry.</p>
+    <picture>
+      <source srcset="hero.png" media="(prefers-reduced-motion: reduce)">
+      <img class="demo" src="demo.webp" width="1440" height="528" alt="Animated SysPulse strip: network speed, CPU, GPU with temperature and memory, and RAM changing as the PC gets busy">
+    </picture>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="split">
+    <div>
+      <h2>It behaves like part of the taskbar</h2>
+      <p>The strip matches a dark or light taskbar and turns red when something is close to its limit. When your app icons need the room, the extra readings hide and come back later. It also gets out of the way for fullscreen games and video.</p>
+    </div>
+    <img src="taskbar.png" width="1120" height="340" loading="lazy" alt="SysPulse on a dark taskbar with the GPU at 97 percent, and on a light taskbar">
+  </section>
+
+  <section class="split">
+    <img src="card.webp" width="1120" height="380" loading="lazy" alt="Floating SysPulse card with one-minute graphs for CPU, GPU, RAM and network">
+    <div>
+      <h2>Prefer graphs? Use the floating card</h2>
+      <p>Untick <b>Show in taskbar</b> in the right-click menu for a frosted glass card with one-minute graphs. It stays above your other windows and goes wherever you drag it.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it shows</h2>
+    <dl>
+      <div><dt>CPU usage</dt><dd>Across all cores.</dd></div>
+      <div><dt>GPU usage</dt><dd>The busiest part of the GPU, the way Task Manager measures it. Choose which GPU on laptops with two.</dd></div>
+      <div><dt>GPU temperature and video memory</dt><dd>Read through Windows, with no admin rights or extra driver.</dd></div>
+      <div><dt>RAM usage</dt><dd>Percent in the taskbar, plus gigabytes on the card.</dd></div>
+      <div><dt>Network speed</dt><dd>Live download and upload. VPN traffic is not counted twice.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Install in two steps</h2>
+    <ol>
+      <li><a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/releases/latest/download/SysPulseSetup.exe">Download SysPulseSetup.exe</a>.</li>
+      <li>Open it and click <b>Install</b>.</li>
+    </ol>
+    <p>SysPulse is not code-signed yet, so Windows may show "Windows protected your PC". If you are happy to go on, choose <b>More info</b>, then <b>Run anyway</b>. You can <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor#check-your-download">check the download</a> first.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>How do I show CPU usage in the Windows 11 taskbar?</summary><p>Windows 11 has no built-in setting for it. Install SysPulse: download SysPulseSetup.exe, open it and click Install. CPU, GPU and RAM usage then appear in the taskbar beside the tray icons.</p></details>
+    <details><summary>Can it show GPU temperature in the taskbar?</summary><p>Yes. SysPulse shows GPU temperature and video memory beside GPU usage. It reads them through Windows, so it needs no admin rights and no extra driver.</p></details>
+    <details><summary>Can it show internet speed in the taskbar?</summary><p>Yes. Download and upload speed are shown on the strip, added up across all connected physical adapters.</p></details>
+    <details><summary>Does SysPulse slow down my PC?</summary><p>On the 24-thread development PC it used under 0.2% of the processor and about 80 MB of memory.</p></details>
+    <details><summary>Why does Windows show a warning when I open it?</summary><p>SysPulse is not code-signed yet, so Windows may show a SmartScreen warning the first time. The source is public, and each release has a checksum and a build attestation you can check before you run it.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">SysPulse is open source under the MIT licence, made by <a href="https://github.com/esatyatej1">Satya Tej Enumula</a>. <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/issues">Report a problem</a>. Images use sample values.</div>
+</footer>
+</body>
+</html>
