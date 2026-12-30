@@ -17,8 +17,15 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
 - `src/SysPulse.cs` holds the readings, taskbar placement, settings and setup.
-- `src/Ui.cs` holds everything that is drawn.
+- `src/Ui.cs` holds the widget, menu and setup window.
+- `src/Saver.cs` holds the screen saver.
+- `src/Wallpaper.cs` holds the live wallpaper and its extra readings.
+- `src/Silicon.cs` holds the 3D wallpaper, with its Direct3D code and shaders.
+- `src/Lights.cs` holds the keyboard and case lights, and `src/Tint.cs` the colour themes.
+- `src/Look.cs` holds the choice between the widget and the wallpapers, and the icon next to the clock.
 - The compiler that ships with Windows supports **C# 5**, so newer syntax such as `$"..."` and `?.` won't build.
+
+Changes to the wallpaper files come under [LICENSE-WALLPAPER.md](LICENSE-WALLPAPER.md), and everything else under [MIT](LICENSE).
 
 ## What fits SysPulse
 

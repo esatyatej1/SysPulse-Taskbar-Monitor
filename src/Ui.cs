@@ -280,7 +280,7 @@ namespace SysPulse
             network.Push(downRate + upRate);
         }
 
-        static string Rate(double bytes)
+        public static string Rate(double bytes)
         {
             string[] units = { "KB/s", "MB/s", "GB/s" };
             double v = bytes / 1000;

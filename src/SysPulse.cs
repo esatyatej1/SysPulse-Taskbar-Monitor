@@ -22,8 +22,9 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("SysPulse")]
 [assembly: AssemblyProduct("SysPulse")]
 [assembly: AssemblyDescription("Always-on-top CPU, GPU and RAM widget")]
-[assembly: AssemblyVersion("1.3.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyCopyright(SysPulse.Look.Copyright)]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 
 namespace SysPulse
@@ -37,9 +38,14 @@ namespace SysPulse
             bool quiet = flags.Contains("--quiet");
             string self = Path.GetFileNameWithoutExtension(Installer.SelfPath);
 
+            if (string.Equals(Path.GetExtension(Installer.SelfPath), ".scr", StringComparison.OrdinalIgnoreCase)) return Saver.Run(args);
+            if (flags.Contains("--lock")) { Saver.Lock(); return 0; }
             if (flags.Contains("--uninstall")) return Installer.Uninstall(quiet);
             if (flags.Contains("--install") || self.IndexOf("setup", StringComparison.OrdinalIgnoreCase) >= 0)
                 return Installer.Install(quiet);
+
+            if (flags.Contains("--switch")) { Installer.StopRunning(); Wallpaper.Stop(); }
+            if (Look.IsWallpaper) return Wallpaper.Run();
 
             bool isNew;
             using (var mutex = new Mutex(true, Installer.MutexName, out isNew))
@@ -101,8 +107,11 @@ namespace SysPulse
             try
             {
                 StopRunning();
+                Wallpaper.Stop();
                 Directory.CreateDirectory(InstallDir);
                 CopyWithRetry(SelfPath, InstalledExe);
+                Saver.Refresh(InstalledExe);
+                Wallpaper.Upgrade();
 
                 using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
                     if (auto) k.SetValue("SysPulse", "\"" + InstalledExe + "\"");
@@ -110,7 +119,7 @@ namespace SysPulse
                 using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
                 {
                     k.SetValue("DisplayName", "SysPulse");
-                    k.SetValue("DisplayVersion", "1.3.0");
+                    k.SetValue("DisplayVersion", "1.4.0");
                     k.SetValue("Publisher", "SysPulse");
                     k.SetValue("DisplayIcon", InstalledExe);
                     k.SetValue("InstallLocation", InstallDir);
@@ -121,12 +130,7 @@ namespace SysPulse
                     k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
                 }
 
-                dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-                dynamic link = shell.CreateShortcut(Shortcut);
-                link.TargetPath = InstalledExe;
-                link.WorkingDirectory = InstallDir;
-                link.Description = "CPU, GPU and RAM widget";
-                link.Save();
+                MakeShortcut(Shortcut, InstalledExe, "", "CPU, GPU and RAM widget");
 
                 Process.Start(new ProcessStartInfo(InstalledExe) { WorkingDirectory = InstallDir });
             }
@@ -136,8 +140,20 @@ namespace SysPulse
             }
             if (!quiet)
                 FluentDialog.Tell("You're all set",
-                    "SysPulse is in your taskbar, next to the clock and tray icons.\n\nDrag it left or right to move it. Right-click for options.");
+                    Look.IsWallpaper ? "Your live wallpaper is showing. Right-click the SysPulse icon next to the clock to change it."
+                    : "SysPulse is in your taskbar, next to the clock and tray icons.\n\nDrag it left or right to move it. Right-click for options and live wallpapers.");
             return 0;
+        }
+
+        public static void MakeShortcut(string path, string exe, string arguments, string description)
+        {
+            dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+            dynamic link = shell.CreateShortcut(path);
+            link.TargetPath = exe;
+            link.Arguments = arguments;
+            link.WorkingDirectory = Path.GetDirectoryName(exe);
+            link.Description = description;
+            link.Save();
         }
 
         public static int Uninstall(bool quiet)
@@ -148,10 +164,16 @@ namespace SysPulse
             try
             {
                 StopRunning();
+                Saver.TurnOff();
+                Registry.CurrentUser.DeleteSubKeyTree(@"Software\SysPulse", false); // every choice
+                Wallpaper.Stop();
+                Wallpaper.Upgrade();
+                Look.Forget();
                 using (var k = Registry.CurrentUser.CreateSubKey(RunKey)) k.DeleteValue("SysPulse", false);
                 Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false);
                 File.Delete(Shortcut);
                 File.Delete(Path.Combine(InstallDir, "settings.ini"));
+                File.Delete(Path.Combine(InstallDir, "SysPulse.scr.old"));
                 if (!quiet) FluentDialog.Tell("SysPulse is removed", "You can install it again at any time with the setup file.");
 
                 // This exe is still running, so a short-lived cmd removes it once we exit.
@@ -175,7 +197,7 @@ namespace SysPulse
             return 2;
         }
 
-        static void StopRunning()
+        public static void StopRunning()
         {
             EventWaitHandle ev;
             if (!EventWaitHandle.TryOpenExisting(ExitEventName, out ev)) return;
@@ -801,7 +823,7 @@ namespace SysPulse
 
         // ---- right-click menu
 
-        static MenuItem Item(string icon, string text, bool isChecked, Action click)
+        public static MenuItem Item(string icon, string text, bool isChecked, Action click)
         {
             var i = new MenuItem { Tag = icon, IsChecked = isChecked, Style = (Style)Theme.Styles["MenuItem"] };
             i.Header = new TextBlock { Text = text };
@@ -814,7 +836,8 @@ namespace SysPulse
             // Icons are characters of Segoe Fluent Icons, the Windows 11 icon font.
             var items = ContextMenu.Items;
             items.Clear();
-            items.Add(Item("\uE90E", "Show in taskbar", settings.Taskbar, () => SetTaskbar(!settings.Taskbar)));
+            Look.AddTo(items);
+            items.Add(Item("\uE75B", "Show in taskbar", settings.Taskbar, () => SetTaskbar(!settings.Taskbar)));
             if (!docked)
             {
                 items.Add(settings.Compact ? Item("\uE740", "Expand", false, ToggleCompact) : Item("\uE73F", "Compact", false, ToggleCompact));
@@ -849,10 +872,32 @@ namespace SysPulse
             }
 
             items.Add(Item("\uE777", "Reset position", false, () => { if (docked) settings.DockOffset = 0; else settings.X = settings.Y = null; settings.Save(); Place(); }));
+            AddShared(items, Close);
+        }
+
+        /// The part of the menu that the widget and the wallpapers have in common.
+        public static void AddShared(ItemCollection items, Action exit)
+        {
+            int minutes = Saver.Minutes;
+            var saver = Item("\uE708", "Screen saver", false, null);
+            if (minutes > 0) saver.Items.Add(Item("\uE72E", "Lock now", false, Saver.Lock));
+            foreach (int m in new[] { 3, 5, 10, 30 })
+            {
+                int after = m;
+                saver.Items.Add(Item("", "Start after " + m + " minutes", minutes == m, () => ChangeSaver(() => Saver.TurnOn(after))));
+            }
+            saver.Items.Add(Item("", "Off", minutes == 0, () => ChangeSaver(Saver.TurnOff)));
+            items.Add(saver);
             bool auto = Installer.AutoStart;
             items.Add(Item("\uE7E8", "Start with Windows", auto, () => { Installer.AutoStart = !auto; }));
-            items.Add(new Separator { Style = (Style)Theme.Styles["Line"] });
-            items.Add(Item("\uE711", "Exit", false, Close));
+            items.Add(Look.Line());
+            items.Add(Item("\uE711", "Exit", false, exit));
+        }
+
+        static void ChangeSaver(Action change)
+        {
+            try { change(); }
+            catch (Exception ex) { FluentDialog.Tell("The screen saver could not be changed.", ex.Message); }
         }
 
         void PartsChanged()
@@ -1017,6 +1062,8 @@ namespace SysPulse
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder name, int max);
         [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+        public delegate bool MonitorProc(IntPtr monitor, IntPtr dc, ref RECT r, IntPtr p);
+        [DllImport("user32.dll")] public static extern bool EnumDisplayMonitors(IntPtr dc, IntPtr clip, MonitorProc proc, IntPtr p);
         [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
         [DllImport("user32.dll")] public static extern IntPtr MonitorFromRect(ref RECT r, uint flags);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool GetMonitorInfo(IntPtr mon, ref MONITORINFO mi);

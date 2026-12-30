@@ -47,6 +47,6 @@ if (-not (Test-Path $ico)) {
 $fw = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 & "$fw\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /warn:4 "/out:$out" "/win32icon:$ico" "/win32manifest:$src\app.manifest" `
     "/lib:$fw,$fw\WPF" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll /r:System.Xaml.dll `
-    /r:System.Core.dll /r:Microsoft.CSharp.dll /r:UIAutomationClient.dll /r:UIAutomationTypes.dll "$src\SysPulse.cs" "$src\Ui.cs"
+    /r:System.Core.dll /r:System.Web.Extensions.dll /r:Microsoft.CSharp.dll /r:UIAutomationClient.dll /r:UIAutomationTypes.dll "$src\SysPulse.cs" "$src\Ui.cs" "$src\Saver.cs" "$src\Wallpaper.cs" "$src\Silicon.cs" "$src\Look.cs" "$src\Lights.cs" "$src\Tint.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 "Built $out ($([math]::Round((Get-Item $out).Length / 1KB)) KB)"

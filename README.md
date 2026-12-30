@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/releases/latest"><img src="https://img.shields.io/github/v/release/esatyatej1/SysPulse-Taskbar-Monitor?label=release&color=4FDDA0" alt="Latest release"></a>
   <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/actions/workflows/build.yml"><img src="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B794FF" alt="MIT licence"></a>
+  <a href="#licence"><img src="https://img.shields.io/badge/license-MIT%20%2B%20Wallpaper-B794FF" alt="MIT and SysPulse Wallpaper licences"></a>
   <a href="https://github.com/esatyatej1/SysPulse-Taskbar-Monitor/stargazers"><img src="https://img.shields.io/github/stars/esatyatej1/SysPulse-Taskbar-Monitor?color=FFC15E" alt="GitHub stars"></a>
 </p>
 
@@ -56,6 +56,43 @@ That's it. SysPulse appears in your taskbar next to the tray icons.
 
 A frosted glass card with one-minute graphs that stays on top of your other windows. Right-click SysPulse and untick **Show in taskbar** to use it.
 
+### And as a screen saver
+
+<img src="docs/saver.webp" alt="SysPulse screen saver: the live wallpaper filling the screen, with a small line saying how to sign in" width="560">
+
+The same picture as your live wallpaper, in the colour you chose, while you are away. A small line shows that it is the screen saver or lock screen. Right-click SysPulse > **Screen saver** and choose when it starts. It is off until you do.
+
+- Moving the mouse or pressing a key brings up the normal Windows sign-in. Windows does the locking, not SysPulse
+- To lock straight away, choose **Lock now**, or **Lock with SysPulse** in the Start menu. During the first few seconds Windows lets you back in without signing in
+- Anyone who can see your screen can see the readings
+- Win+L still shows the standard Windows lock screen
+
+### And as a live wallpaper
+
+<img src="docs/wallpaper.webp" alt="SysPulse live wallpaper: clock, dials, and cards for processor cores, busiest apps, drives and system" width="560">
+
+Right-click SysPulse > **Ribbons wallpaper**. It takes the place of the widget and sits behind your desktop icons and adds every processor core, the busiest apps, drive space and speed, video memory, battery and uptime.
+
+- The three ribbons of light follow your readings: blue is the CPU, green the GPU, amber the network
+- It rests while a window covers the desktop, while the PC is locked and while the display is off. On battery the picture stays still and the numbers keep updating
+- If you have Claude Code or the Claude desktop app, a card shows your plan limits and when they reset. SysPulse asks Claude's own program every five minutes, which uses no tokens. Claude makes that connection, and SysPulse never sees your sign-in
+- Your own wallpaper is not changed. Go back to the widget and it is there again
+- SysPulse shows one thing at a time: the widget or a wallpaper. To switch, right-click its icon next to the clock, or open SysPulse from the Start menu
+
+<img src="docs/silicon.webp" alt="Silicon wallpaper: a glowing 3D processor where every block is one core" width="560">
+
+**Silicon 3D wallpaper** is the second one: your processor as a glowing city, drawn live by the graphics card.
+
+- Every block is one core. It rises and brightens with load, and turns orange near 90%
+- Light runs along the circuit lines: blue speeds up with the GPU, amber with the network
+- The violet edge of the chip shows how full the memory is
+- With Claude Code installed, the right side shows how much of your Claude plan is used and when each limit resets
+- It uses more of the graphics card than Ribbons: about 15% of an RTX 5060 laptop GPU at 2560x1600, with other programs going first
+
+**Make it yours:** right-click the SysPulse icon next to the clock. **Colour** switches both wallpapers, and matching keyboard lights, between Blue, Purple, Green and Red. **Show** turns the Claude limits, the busiest apps and the drives on or off.
+
+**Match keyboard lights** makes the lights of your keyboard and case follow either wallpaper, and keeps them following while you work. Right-click the SysPulse icon next to the clock to turn it on; the choice is only there if your PC has lights that support Dynamic Lighting. So far it is tested on an ASUS ROG Strix G16.
+
 ### Simple to control
 
 <table>
@@ -71,6 +108,8 @@ A frosted glass card with one-minute graphs that stays on top of your other wind
 | Show or hide network and GPU details | Right-click > **Show** |
 | Switch between two GPUs | Right-click > **GPU to show** |
 | Put it back in place | Right-click > **Reset position** |
+| Use the screen saver | Right-click > **Screen saver** |
+| Switch between the widget and the live wallpapers | Right-click > **Widget**, **Ribbons wallpaper** or **Silicon 3D wallpaper** |
 | Stop it starting with Windows | Right-click > **Start with Windows** |
 | Switch the floating card's size | Double-click it |
 
@@ -128,13 +167,14 @@ On the development PC, SysPulse used about 4% of one CPU core (under 0.2% of the
 
 ## Privacy and security
 
-SysPulse only reads usage figures from Windows. It makes no network connections and collects nothing. The source is two C# files, so you can read all of it.
+SysPulse only reads usage figures from Windows. It makes no network connections itself and collects nothing. The one exception to reading from Windows is the live wallpaper, which asks Claude's own program for your plan limits if you have it. The source is eight C# files, so you can read all of it.
 
 It writes to these places, for your user account only, and uninstalling removes them:
 
 - `%LOCALAPPDATA%\Programs\SysPulse`: the app and its settings
 - A Start menu shortcut
 - Registry entries for starting with Windows and for the Installed apps list
+- If you turn on the screen saver: your Windows screen saver settings, and a second Start menu shortcut. Turning it off puts your earlier settings back
 
 ### Check your download
 
@@ -165,7 +205,13 @@ This creates `SysPulseSetup.exe` in the same folder.
 | File | What it holds |
 |---|---|
 | `src/SysPulse.cs` | Readings, taskbar placement, settings, install and uninstall |
-| `src/Ui.cs` | Everything drawn on screen: rings, graphs, menu and setup window |
+| `src/Ui.cs` | The widget, graphs, menu and setup window |
+| `src/Saver.cs` | The screen saver |
+| `src/Wallpaper.cs` | The live wallpaper and its extra readings |
+| `src/Silicon.cs` | The 3D wallpaper |
+| `src/Lights.cs` | Keyboard and case lights that follow the wallpaper |
+| `src/Tint.cs` | The colour themes and which readings are shown |
+| `src/Look.cs` | The choice between widget and wallpapers, and the icon next to the clock |
 
 ## Join in
 
@@ -178,4 +224,6 @@ Planned: a hover panel with the busiest apps, alerts for heat and low memory, an
 
 ## Licence
 
-[MIT](LICENSE). Made by [Satya Tej Enumula](https://github.com/esatyatej1).
+The taskbar monitor is under the [MIT licence](LICENSE). The live wallpapers, screen saver, themes and lights are under the [SysPulse Wallpaper Licence](LICENSE-WALLPAPER.md): free to use, change and share, as long as the "Designed by © Satya Tej Enumula" credit stays on screen.
+
+Made by [Satya Tej Enumula](https://github.com/esatyatej1).
