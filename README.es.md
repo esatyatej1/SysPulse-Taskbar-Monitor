@@ -4,11 +4,13 @@
 
 # SysPulse: monitor del sistema en la barra de tareas de Windows 11
 
-**SysPulse es un monitor del sistema gratuito, ligero y de código abierto que vive en la barra de tareas de Windows 11.** Consulta de un vistazo la CPU, la GPU, la RAM, la velocidad de red, la temperatura de la GPU y la memoria de vídeo, sin abrir el Administrador de tareas ni tapar tus ventanas.
+**SysPulse es un monitor del sistema gratuito y ligero que vive en la barra de tareas de Windows 11.** Consulta de un vistazo la CPU, la GPU, la RAM, la velocidad de red, la temperatura de la GPU y la memoria de vídeo, sin abrir el Administrador de tareas ni tapar tus ventanas.
 
-- Solo 84 KB, sin nada más que instalar
+- Un solo archivo pequeño, sin nada más que instalar
 - Sin permisos de administrador, sin controladores y sin servicios en segundo plano
-- Sin telemetría, sin anuncios y sin cuenta. Nunca se conecta a internet
+- Sin telemetría, sin anuncios y sin cuenta. SysPulse no se conecta a internet por sí mismo
+
+<p align="center"><img src="docs/silicon-live.webp" alt="Silicon, el fondo de pantalla 3D en vivo de SysPulse" width="100%"></p>
 
 ## Instalación
 
@@ -19,6 +21,7 @@ SysPulse aún no tiene firma digital, así que Windows puede mostrar el aviso «
 
 ## Funciones
 
+- **Próximamente (1.4):** fondo de pantalla 3D en vivo, donde cada bloque es un núcleo del procesador, con cuatro colores y protector de pantalla a juego
 - Anillos de CPU, GPU y RAM que se ponen rojos al llegar al 90 %
 - Velocidad de descarga y subida en tiempo real
 - Temperatura de la GPU y memoria de vídeo. La temperatura se pone roja a los 85 °C
