@@ -40,11 +40,6 @@ A live CPU, GPU, RAM and network monitor for your taskbar, and a 3D wallpaper wh
 
 That's it. SysPulse appears in your taskbar next to the tray icons.
 
-<!-- until-1.4 -->
-> [!IMPORTANT]
-> The live wallpapers, screen saver, themes and keyboard lights are part of **version 1.4, which is not released yet**. The download above is 1.3, with the taskbar monitor and floating card. To get the wallpapers today, [build it yourself](#build-it-yourself): it takes one command.
-<!-- /until-1.4 -->
-
 > [!NOTE]
 > SysPulse is not code-signed yet, so Windows may show "Windows protected your PC" the first time. If you are happy to go on, choose **More info**, then **Run anyway**. You can [check your download](#check-your-download) first.
 

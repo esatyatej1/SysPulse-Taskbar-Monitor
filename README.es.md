@@ -21,7 +21,7 @@ SysPulse aún no tiene firma digital, así que Windows puede mostrar el aviso «
 
 ## Funciones
 
-- **Próximamente (1.4):** fondo de pantalla 3D en vivo, donde cada bloque es un núcleo del procesador, con cuatro colores y protector de pantalla a juego
+- **Nuevo en 1.4:** fondo de pantalla 3D en vivo, donde cada bloque es un núcleo del procesador, con cuatro colores y protector de pantalla a juego
 - Anillos de CPU, GPU y RAM que se ponen rojos al llegar al 90 %
 - Velocidad de descarga y subida en tiempo real
 - Temperatura de la GPU y memoria de vídeo. La temperatura se pone roja a los 85 °C

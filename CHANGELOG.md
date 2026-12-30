@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 (not released yet)
+## 1.4.0 (31 December 2026)
 
 - Screen saver with the same picture as the live wallpaper. Off until you turn it on
 - Live wallpaper behind the desktop icons, with processor cores, busiest apps, drives, video memory, battery and uptime
